@@ -4,10 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Objects;
 
-/**
- * Term sheet of a fixed-rate (or zero-coupon, rate = 0) bullet bond.
- * couponRate is a decimal annual rate (0.08 = 8%). redemptionPct is % of face (100 = par).
- */
+
 public record Bond(
         String id,
         BigDecimal face,

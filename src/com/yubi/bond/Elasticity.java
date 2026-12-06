@@ -1,11 +1,6 @@
 package com.yubi.bond;
 
-/**
- * Price elasticity of demand from market observations (price, executed/RFQ quantity).
- * Constant-elasticity model Q = A * P^e  =>  ln Q = ln A + e ln P, fitted by OLS.
- *
- * (The other bond "price elasticity" - price sensitivity to yield - is in PriceResult.yieldElasticity.)
- */
+
 public final class Elasticity {
     private Elasticity() {}
 
@@ -52,16 +47,11 @@ public final class Elasticity {
         return new Estimate(e, a, se, r2, e - t * se, e + t * se, n);
     }
 
-    /** Midpoint (arc) elasticity between two observations. */
     public static double arc(double p1, double q1, double p2, double q2) {
         if (p1 + p2 == 0 || q1 + q2 == 0 || p1 == p2) throw new IllegalArgumentException("degenerate arc");
         return ((q2 - q1) / ((q1 + q2) / 2)) / ((p2 - p1) / ((p1 + p2) / 2));
     }
 
-    /**
-     * Profit-maximising price for constant elasticity e (< -1) and unit cost c: p* = c * e / (1 + e).
-     * Returns NaN when demand is inelastic (e >= -1): no finite optimum, raise the price.
-     */
     public static double optimalPrice(double unitCost, double e) {
         return e < -1 ? unitCost * e / (1 + e) : Double.NaN;
     }

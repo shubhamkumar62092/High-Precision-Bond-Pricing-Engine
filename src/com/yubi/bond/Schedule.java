@@ -7,13 +7,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Immutable coupon schedule built backwards from maturity (short front stub if needed). */
 public record Schedule(List<Period> periods) {
 
-    /**
-     * refStart/refEnd: the regular period containing this accrual period (differs from start/end only
-     * for a front stub). payDate: end adjusted by the business-day convention. coupon: cash amount.
-     */
     public record Period(LocalDate refStart, LocalDate start, LocalDate end, LocalDate payDate, BigDecimal coupon) {}
 
     public Schedule {

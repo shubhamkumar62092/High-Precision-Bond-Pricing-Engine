@@ -5,16 +5,16 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.time.temporal.TemporalAdjusters;
 
-/** Day-count conventions. All fractions are exact rational numbers rounded once at 50 digits. */
+
 public enum DayCount {
     ACT_360,
     ACT_365F,
     ACT_ACT_ISDA,
-    /** Needs the reference (regular) coupon period and frequency. */
+
     ACT_ACT_ICMA,
-    /** 30/360 US (NASD / Bond Basis) including end-of-February rules. */
+
     THIRTY_360,
-    /** 30E/360 (Eurobond basis). */
+
     THIRTY_E_360;
 
     public BigDecimal yearFraction(LocalDate a, LocalDate b, LocalDate refStart, LocalDate refEnd, int freq) {

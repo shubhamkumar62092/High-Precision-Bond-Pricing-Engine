@@ -21,7 +21,6 @@ public class PricingTest {
         return Bond.fixed("T", rate, f, d(issue), d(mat), dc);
     }
 
-    // ------------------------------------------------------------ closed-form parity
 
     @Test
     public void textbookTenYearEightPercentAtTenPercentYield() {
@@ -217,7 +216,6 @@ public class PricingTest {
         Check.rejects(() -> new YieldCurve(List.of(), List.of()), "empty curve");
     }
 
-    // ------------------------------------------------------------ determinism and concurrency
 
     @Test
     public void parallelBatchIsBitIdenticalToSequential() {
@@ -252,7 +250,6 @@ public class PricingTest {
         Check.isTrue(errors.isEmpty(), "no divergence under 8 concurrent threads: " + errors);
     }
 
-    // ------------------------------------------------------------ adversarial / edge inputs
 
     @Test
     public void badSettlementsAndInputsRejected() {

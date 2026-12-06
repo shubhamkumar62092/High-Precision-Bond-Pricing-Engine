@@ -4,7 +4,7 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.util.Set;
 
-/** Saturday/Sunday weekends plus an explicit holiday set. */
+
 public record HolidayCalendar(Set<LocalDate> holidays) {
     public static final HolidayCalendar WEEKENDS_ONLY = new HolidayCalendar(Set.of());
 

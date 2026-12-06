@@ -4,11 +4,7 @@ import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
 
-/**
- * Deterministic arbitrary-precision exp/ln/pow. BigDecimal has no fractional
- * power, and Math.pow is only ~1 ulp accurate, so we build it from series.
- * Internal precision is 40 significant digits; callers round for output.
- */
+
 public final class BigMath {
     private BigMath() {}
 

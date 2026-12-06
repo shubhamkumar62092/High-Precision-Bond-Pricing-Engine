@@ -50,4 +50,3 @@ curl -s localhost:8080/price -d '{"bond":{"id":"X","couponRate":0.08,"frequency"
 
 Bond fields: `id, face (100), couponRate, frequency (1|2|4|12), issueDate, maturityDate, dayCount, businessDayConvention (MODIFIED_FOLLOWING), holidays [dates], redemptionPct (100), endOfMonth (false)`. Provide exactly one of `yield` / `cleanPrice`. Endpoints: `/price /cashflows /batch /elasticity /health`.
 
-See `SUBMISSION.md` for the write-up.

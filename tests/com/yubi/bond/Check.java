@@ -2,7 +2,6 @@ package com.yubi.bond;
 
 import java.math.BigDecimal;
 
-/** Tiny assertion helpers. */
 final class Check {
     private Check() {}
 

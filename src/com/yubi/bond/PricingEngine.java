@@ -12,15 +12,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Deterministic, thread-safe bond pricing engine (street-convention yield, compound at coupon frequency).
- *
- * Dirty(y) = sum_j CF_j * v^(n0 + j),  v = 1/(1 + y/f)
- *   n0 = yf(settle, end of current period) / yf(regular current period)   (fraction of a period remaining)
- *   accrued = face * rate * yf(period start, settle)
- *   clean = dirty - accrued
- * A cash flow dated on the settlement date belongs to the seller.
- */
 public final class PricingEngine {
     private static final MathContext MC = BigMath.MC;
     private static final BigDecimal HUNDRED = BigDecimal.valueOf(100);
@@ -36,7 +27,6 @@ public final class PricingEngine {
         return cache.computeIfAbsent(b, Schedule::generate);
     }
 
-    // ---------------------------------------------------------------- public API
 
     public PriceResult priceFromYield(Bond b, LocalDate settle, BigDecimal yield) {
         Objects.requireNonNull(yield, "yield");
@@ -56,7 +46,6 @@ public final class PricingEngine {
         return st.accrued().multiply(HUNDRED, MC).divide(b.face(), MC).setScale(OUT_SCALE, RoundingMode.HALF_EVEN);
     }
 
-    /** Price off a zero curve plus a parallel spread (bp); analytics are reported at the implied yield. */
     public PriceResult priceFromCurve(Bond b, LocalDate settle, YieldCurve curve, BigDecimal spreadBp) {
         State st = state(b, settle);
         BigDecimal spread = spreadBp.multiply(BP, MC);
@@ -87,7 +76,7 @@ public final class PricingEngine {
         return out;
     }
 
-    // ---------------------------------------------------------------- internals
+
 
     private record State(Bond bond, List<Period> remaining, BigDecimal n0, BigDecimal accrued) {}
 
@@ -162,7 +151,6 @@ public final class PricingEngine {
         return x.setScale(OUT_SCALE, RoundingMode.HALF_EVEN);
     }
 
-    /** Bracketed Newton: dirty price is strictly decreasing and convex in y, so this always converges. */
     private BigDecimal solveYield(State st, BigDecimal target) {
         if (target.signum() <= 0) throw new IllegalArgumentException("target price must be > 0");
         BigDecimal fb = BigDecimal.valueOf(st.bond().frequency());

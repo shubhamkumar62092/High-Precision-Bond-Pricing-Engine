@@ -17,7 +17,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
 
-/** Entry point: `demo [dataDir] [outDir]`, `serve [port]`, `bench [n]`. */
 public final class Main {
     private Main() {}
 
@@ -39,7 +38,6 @@ public final class Main {
         }
     }
 
-    // ------------------------------------------------------------------ demo
 
     static void demo(Path data, Path out) throws IOException {
         PricingEngine engine = new PricingEngine();

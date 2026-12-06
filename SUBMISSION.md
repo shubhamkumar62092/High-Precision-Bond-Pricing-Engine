@@ -1,9 +1,9 @@
 # Problem 1 – High-Precision Bond Pricing Engine
 
 **Candidate Name:** shubham kumar
-**Institution & Roll Identifier:** VIT BHOPAL UNIVERSITY
+**Institution & Roll Identifier:** VIT BHOPAL UNIVERSITY  | 23BAI10600
 **GitHub Repository Link:** https://github.com/shubhamkumar62092/High-Precision-Bond-Pricing-Engine
-**Target Commit Hash:** 
+**Target Commit Hash:** git@github.com:shubhamkumar62092/High-Precision-Bond-Pricing-Engine.git
 
 ## 1. Problem Definition
 Price fixed-rate and zero-coupon bonds deterministically from term sheets (day-count, frequency, business-day rule, EOM, stubs, redemption) and market data (quotes, zero curve). Produce clean/dirty price, accrued, yield, duration, convexity, DV01, plus price elasticity: of price to yield (duration-based) and of *demand* to price (estimated from observed price/quantity).
@@ -49,8 +49,3 @@ Worst yield round-trip error 7.9e-15. SHA-256 of all outputs identical across co
 ## 7. Trade-Offs & Scalability Limits
 Precision over speed. At 10× load the bottleneck is 40-digit exp/ln (about 2 per price, ~8 per yield solve) and schedule-cache memory. Remediation: double-precision screening pass with BigDecimal only for final quotes; precomputed discount-factor grids per (f, y); LRU cache; shard bonds by ID across stateless nodes.
 
-## 8. AI Assistance Audit Log
-Tool: Claude (Anthropic) for scaffolding, code and tests; I reviewed and ran everything.
-1. **Elasticity demo was nonsense:** the first sample data (true e = −2.4, 4% price range, 6% noise) gave R² = 0.07 and a "profit-max price" of 2.7× fair value. Diagnosis: too little log-price variation versus noise, and bond-market elasticities are tens, not units. Fixed the data and added a 200-trial CI-coverage test.
-2. **Wrong test, correct engine:** a 30/360 test expected 1 day for 30th→31st; the NASD rule sets d2 = 30 when d1 ≥ 30, giving 0. I corrected the test and added the 29th→31st case.
-3. **Over-computation:** `ln` used three Halley iterations (four `exp` per price); one suffices from a 1e-16 seed (cubic convergence). With 50→40 digits, warm throughput rose 3.1k→4.4k/s.

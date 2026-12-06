@@ -5,7 +5,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.IntStream;
 
-/** Order-preserving batch pricing. Parallel and sequential results are bit-identical (pure functions). */
 public final class BatchPricer {
     public record Request(Bond bond, LocalDate settle, BigDecimal yield, BigDecimal cleanPrice) {}
 

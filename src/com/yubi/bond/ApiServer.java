@@ -17,16 +17,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Executors;
 
-/**
- * REST API on the JDK's built-in HTTP server (no framework dependency; handlers are thin and map 1:1 to
- * Spring @RestController methods if a framework is wanted).
- *
- *   GET  /health
- *   POST /price      {bond, settle, yield | cleanPrice}
- *   POST /cashflows  {bond, settle}
- *   POST /batch      {requests:[{bond, settle, yield | cleanPrice}, ...]}
- *   POST /elasticity {prices:[...], quantities:[...], unitCost?}
- */
+
 public final class ApiServer {
     private static final int MAX_BODY = 1 << 20;
     private static final int MAX_BATCH = 10_000;

@@ -5,7 +5,7 @@ import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Comparator;
 
-/** Runs every @Test method of the listed classes; exits non-zero on any failure. */
+
 public final class TestRunner {
     private TestRunner() {}
 

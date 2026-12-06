@@ -6,7 +6,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Minimal strict JSON reader/writer (numbers kept as BigDecimal so no precision is lost). */
 public final class Json {
     private Json() {}
 

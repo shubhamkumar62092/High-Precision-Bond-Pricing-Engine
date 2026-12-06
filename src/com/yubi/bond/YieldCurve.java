@@ -3,10 +3,6 @@ package com.yubi.bond;
 import java.math.BigDecimal;
 import java.util.List;
 
-/**
- * Continuously-compounded zero curve, linear interpolation in rate, flat extrapolation.
- * times are in years (ascending, strictly).
- */
 public record YieldCurve(List<BigDecimal> times, List<BigDecimal> rates) {
 
     public YieldCurve {
